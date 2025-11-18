@@ -1,0 +1,94 @@
+<div class="program-detail">
+  <h2>{{ program.title }}</h2>
+  <div class="program-meta">
+    <span class="program-category">{{ program.get_category_display }}</span>
+    {% if program.start_date %}
+    <span class="program-date">
+      <i class="fas fa-calendar"></i>
+      {{ program.start_date|date:"M Y" }} {% if program.end_date %} - {{
+      program.end_date|date:"M Y" }}{% endif %}
+    </span>
+    {% endif %}
+  </div>
+
+  {% if program.image %}
+  <div class="program-image">
+    <img src="{{ program.image.url }}" alt="{{ program.title }}" />
+  </div>
+  {% endif %}
+
+  <div class="program-content">
+    {% if program.detailed_description %} {{
+    program.detailed_description|linebreaks }} {% else %} {{
+    program.description|linebreaks }} {% endif %}
+  </div>
+
+  <div class="program-actions">
+    <button
+      class="btn btn-primary"
+      onclick="shareProgram('{{ program.title }}')"
+    >
+      <i class="fas fa-share"></i> Share
+    </button>
+    <button class="btn btn-secondary" onclick="closeModal()">
+      <i class="fas fa-times"></i> Close
+    </button>
+  </div>
+</div>
+
+<style>
+  .program-detail {
+    padding: 20px;
+  }
+  .program-meta {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .program-category {
+    background: var(--primary-color);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.9rem;
+  }
+  .program-date {
+    color: var(--text-light);
+  }
+  .program-image img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+  }
+  .program-content {
+    line-height: 1.8;
+    margin-bottom: 30px;
+  }
+  .program-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+  }
+</style>
+
+<script>
+  function shareProgram(title) {
+    if (navigator.share) {
+      navigator.share({
+        title: title,
+        text: "Check out this program from EIP Ethiopia",
+        url: window.location.href,
+      });
+    } else {
+      // Fallback for browsers that don't support Web Share API
+      alert("Share this program: " + title);
+    }
+  }
+
+  function closeModal() {
+    document.getElementById("programModal").style.display = "none";
+  }
+</script>

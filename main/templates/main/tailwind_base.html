@@ -1,0 +1,450 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      {% block title %}EIP Ethiopia - Empowering Communities, Transforming
+      Lives{% endblock %}
+    </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Playfair+Display:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: "#f0f9ff",
+                100: "#e0f2fe",
+                200: "#bae6fd",
+                300: "#7dd3fc",
+                400: "#38bdf8",
+                500: "#0ea5e9",
+                600: "#0284c7",
+                700: "#0369a1",
+                800: "#075985",
+                900: "#0c4a6e",
+              },
+              secondary: {
+                50: "#f8fafc",
+                100: "#f1f5f9",
+                200: "#e2e8f0",
+                300: "#cbd5e1",
+                400: "#94a3b8",
+                500: "#64748b",
+                600: "#475569",
+                700: "#334155",
+                800: "#1e293b",
+                900: "#0f172a",
+              },
+              accent: {
+                50: "#fdf4ff",
+                100: "#fae8ff",
+                200: "#f5d0fe",
+                300: "#f0abfc",
+                400: "#e879f9",
+                500: "#d946ef",
+                600: "#c026d3",
+                700: "#a21caf",
+                800: "#86198f",
+                900: "#701a75",
+              },
+            },
+            fontFamily: {
+              sans: ["Open Sans", "system-ui", "sans-serif"],
+              serif: ["Playfair Display", "Georgia", "serif"],
+            },
+            animation: {
+              "fade-in": "fadeIn 0.5s ease-in-out",
+              "slide-up": "slideUp 0.5s ease-out",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes slideUp {
+        from {
+          transform: translateY(20px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .slide {
+        transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+        transform: translateX(0);
+      }
+
+      .slide.active {
+        transform: translateX(0);
+      }
+
+      /* Optional: Add slide direction animations */
+      .slide-next {
+        transform: translateX(100%);
+      }
+
+      .slide-prev {
+        transform: translateX(-100%);
+      }
+
+      /* Ensure images load smoothly */
+      img {
+        transition: opacity 0.3s ease-in-out;
+      }
+
+      img:hover {
+        opacity: 0.9;
+      }
+    </style>
+  </head>
+  <body class="font-sans bg-white text-secondary-800">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <!-- Logo - Larger size without text -->
+          <div class="flex items-center">
+            <a href="{% url 'home' %}" class="flex items-center no-underline">
+              <div class="w-16 h-16 flex items-center justify-center">
+                <img
+                  src="{% static 'images/logo/logo.png' %}"
+                  alt="EIP Ethiopia"
+                  class="h-14 w-auto max-w-full object-contain hover:scale-105 transition-transform duration-200"
+                />
+              </div>
+            </a>
+          </div>
+
+          <!-- Desktop Menu -->
+          <div class="hidden lg:flex items-center space-x-8">
+            <a
+              href="{% url 'home' %}"
+              class="text-secondary-700 hover:text-primary-600 font-semibold transition-colors duration-200"
+              >Home</a
+            >
+
+            <div class="relative group">
+              <a
+                href="{% url 'about' %}"
+                class="text-secondary-700 hover:text-primary-600 font-semibold transition-colors duration-200 flex items-center space-x-1"
+              >
+                <span>About Us</span>
+                <i class="fas fa-chevron-down text-xs mt-1"></i>
+              </a>
+              <div
+                class="absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-xl border border-secondary-200 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200"
+              >
+                <a
+                  href="{% url 'about' %}"
+                  class="block px-4 py-2 text-secondary-700 hover:bg-primary-50 hover:text-primary-700 transition-colors"
+                  >Who We Are</a
+                >
+                <a
+                  href="{% url 'about' %}#mission"
+                  class="block px-4 py-2 text-secondary-700 hover:bg-primary-50 hover:text-primary-700 transition-colors"
+                  >Mission & Vision</a
+                >
+                <a
+                  href="{% url 'about' %}#team"
+                  class="block px-4 py-2 text-secondary-700 hover:bg-primary-50 hover:text-primary-700 transition-colors"
+                  >Our Team</a
+                >
+                <a
+                  href="{% url 'about' %}#partners"
+                  class="block px-4 py-2 text-secondary-700 hover:bg-primary-50 hover:text-primary-700 transition-colors"
+                  >Partners</a
+                >
+              </div>
+            </div>
+
+            <div class="relative group">
+              <a
+                href="{% url 'programs' %}"
+                class="text-secondary-700 hover:text-primary-600 font-semibold transition-colors duration-200 flex items-center space-x-1"
+              >
+                <span>Programs</span>
+                <i class="fas fa-chevron-down text-xs mt-1"></i>
+              </a>
+              <div
+                class="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-xl border border-secondary-200 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200"
+              >
+                {% for category in program_categories %}
+                <a
+                  href="{% url 'programs' %}?category={{ category.id }}"
+                  class="block px-4 py-2 text-secondary-700 hover:bg-primary-50 hover:text-primary-700 transition-colors flex items-center space-x-3"
+                >
+                  <i
+                    class="{{ category.icon }} text-primary-600 w-4 text-center"
+                  ></i>
+                  <span>{{ category.name }}</span>
+                </a>
+                {% endfor %}
+              </div>
+            </div>
+
+            <a
+              href="{% url 'resources' %}"
+              class="text-secondary-700 hover:text-primary-600 font-semibold transition-colors duration-200"
+              >Resources</a
+            >
+
+            <a
+              href="{% url 'news' %}"
+              class="text-secondary-700 hover:text-primary-600 font-semibold transition-colors duration-200"
+              >News & Stories</a
+            >
+
+            <div class="relative group">
+              <a
+                href="{% url 'get_involved' %}"
+                class="text-secondary-700 hover:text-primary-600 font-semibold transition-colors duration-200 flex items-center space-x-1"
+              >
+                <span>Get Involved</span>
+                <i class="fas fa-chevron-down text-xs mt-1"></i>
+              </a>
+              <div
+                class="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-xl border border-secondary-200 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200"
+              >
+                <a
+                  href="{% url 'get_involved' %}#careers"
+                  class="block px-4 py-2 text-secondary-700 hover:bg-primary-50 hover:text-primary-700 transition-colors"
+                  >Careers</a
+                >
+                <a
+                  href="{% url 'get_involved' %}#volunteer"
+                  class="block px-4 py-2 text-secondary-700 hover:bg-primary-50 hover:text-primary-700 transition-colors"
+                  >Volunteer</a
+                >
+                <a
+                  href="{% url 'get_involved' %}#partner"
+                  class="block px-4 py-2 text-secondary-700 hover:bg-primary-50 hover:text-primary-700 transition-colors"
+                  >Partner With Us</a
+                >
+              </div>
+            </div>
+
+            <a
+              href="{% url 'contact' %}"
+              class="bg-primary-500 text-white px-6 py-2 rounded-lg font-semibold hover:bg-primary-600 transition-colors duration-200 shadow-md hover:shadow-lg"
+            >
+              Contact Us
+            </a>
+          </div>
+
+          <!-- Mobile menu button -->
+          <div class="lg:hidden">
+            <button class="text-secondary-700 hover:text-primary-600">
+              <i class="fas fa-bars text-xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>{% block content %} {% endblock %}</main>
+
+    <!-- Footer -->
+    <footer class="bg-secondary-800 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Organization Info -->
+          <div class="lg:col-span-1">
+            <div class="flex items-center space-x-3 mb-4">
+              <div
+                class="w-10 h-10 bg-primary-500 rounded-lg flex items-center justify-center"
+              >
+                <i class="fas fa-hands-helping text-white"></i>
+              </div>
+              <div>
+                <div class="font-bold text-lg">EIP Ethiopia</div>
+                <div class="text-secondary-300 text-sm">
+                  Empowering Communities
+                </div>
+              </div>
+            </div>
+            <p class="text-secondary-300 text-sm mb-6 leading-relaxed">
+              Empowering Ethiopian communities through sustainable development,
+              education, and capacity building initiatives.
+            </p>
+            <div class="flex space-x-3">
+              <a
+                href="#"
+                class="w-9 h-9 bg-secondary-700 rounded-lg flex items-center justify-center hover:bg-primary-500 transition-colors duration-200"
+              >
+                <i class="fab fa-facebook-f text-sm"></i>
+              </a>
+              <a
+                href="#"
+                class="w-9 h-9 bg-secondary-700 rounded-lg flex items-center justify-center hover:bg-primary-500 transition-colors duration-200"
+              >
+                <i class="fab fa-twitter text-sm"></i>
+              </a>
+              <a
+                href="#"
+                class="w-9 h-9 bg-secondary-700 rounded-lg flex items-center justify-center hover:bg-primary-500 transition-colors duration-200"
+              >
+                <i class="fab fa-linkedin-in text-sm"></i>
+              </a>
+              <a
+                href="#"
+                class="w-9 h-9 bg-secondary-700 rounded-lg flex items-center justify-center hover:bg-primary-500 transition-colors duration-200"
+              >
+                <i class="fab fa-youtube text-sm"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h3 class="font-bold text-lg mb-4 text-white">Quick Links</h3>
+            <div class="space-y-2">
+              <a
+                href="{% url 'home' %}"
+                class="block text-secondary-300 hover:text-white transition-colors duration-200 text-sm"
+                >Home</a
+              >
+              <a
+                href="{% url 'about' %}"
+                class="block text-secondary-300 hover:text-white transition-colors duration-200 text-sm"
+                >About Us</a
+              >
+              <a
+                href="{% url 'programs' %}"
+                class="block text-secondary-300 hover:text-white transition-colors duration-200 text-sm"
+                >Our Programs</a
+              >
+              <a
+                href="{% url 'news' %}"
+                class="block text-secondary-300 hover:text-white transition-colors duration-200 text-sm"
+                >News & Stories</a
+              >
+              <a
+                href="{% url 'contact' %}"
+                class="block text-secondary-300 hover:text-white transition-colors duration-200 text-sm"
+                >Contact Us</a
+              >
+            </div>
+          </div>
+
+          <!-- Programs -->
+          <div>
+            <h3 class="font-bold text-lg mb-4 text-white">Our Programs</h3>
+            <div class="space-y-2">
+              {% for category in program_categories|slice:":4" %}
+              <a
+                href="{% url 'programs' %}?category={{ category.id }}"
+                class="block text-secondary-300 hover:text-white transition-colors duration-200 text-sm"
+                >{{ category.name }}</a
+              >
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- Contact Info -->
+          <div>
+            <h3 class="font-bold text-lg mb-4 text-white">Contact Info</h3>
+            <div class="space-y-3">
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-map-marker-alt text-primary-400 text-sm"></i>
+                <span class="text-secondary-300 text-sm"
+                  >Addis Ababa, Ethiopia</span
+                >
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-phone text-primary-400 text-sm"></i>
+                <span class="text-secondary-300 text-sm">+251 11 123 4567</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-envelope text-primary-400 text-sm"></i>
+                <span class="text-secondary-300 text-sm"
+                  >info@eipethiopia.org</span
+                >
+              </div>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="mt-6">
+              <p class="text-secondary-300 text-sm mb-2">
+                Subscribe to our newsletter
+              </p>
+              <div class="flex">
+                <input
+                  type="email"
+                  placeholder="Your email"
+                  class="flex-1 px-3 py-2 text-secondary-800 text-sm rounded-l-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+                />
+                <button
+                  class="bg-primary-500 hover:bg-primary-600 px-4 py-2 rounded-r-lg text-white text-sm transition-colors duration-200"
+                >
+                  <i class="fas fa-paper-plane"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-secondary-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center"
+        >
+          <p class="text-secondary-400 text-sm">
+            © 2024 EIP Ethiopia. All rights reserved.
+          </p>
+          <div class="flex space-x-6 mt-4 md:mt-0">
+            <a
+              href="#"
+              class="text-secondary-400 hover:text-white text-sm transition-colors"
+              >Privacy Policy</a
+            >
+            <a
+              href="#"
+              class="text-secondary-400 hover:text-white text-sm transition-colors"
+              >Financial Reports</a
+            >
+            <a
+              href="#"
+              class="text-secondary-400 hover:text-white text-sm transition-colors"
+              >Transparency</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Simple mobile menu functionality
+      document.addEventListener("DOMContentLoaded", function () {
+        const mobileMenuButton =
+          document.querySelector("button .fa-bars")?.parentElement;
+        if (mobileMenuButton) {
+          mobileMenuButton.addEventListener("click", function () {
+            // Add mobile menu implementation here
+            alert("Mobile menu would open here");
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

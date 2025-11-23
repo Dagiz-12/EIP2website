@@ -1,6 +1,5 @@
 {% extends "main/tailwind_base.html" %} {% load static %} {% block content %}
 <!-- Hero Slider Section -->
-<!-- Hero Slider Section -->
 <section class="relative h-96 md:h-[500px] lg:h-[600px] overflow-hidden">
   <!-- Slider Container -->
   <div class="relative h-full" id="heroSlider">
@@ -239,6 +238,260 @@
   </div>
 </section>
 
+<!-- Core Guiding Principles Section - Enhanced with Images -->
+<section
+  class="py-20 bg-gradient-to-br from-secondary-50 to-primary-50 relative overflow-hidden"
+>
+  <!-- Background Decoration -->
+  <div class="absolute inset-0 opacity-10">
+    <div
+      class="absolute top-10 left-10 w-20 h-20 bg-primary-400 rounded-full blur-xl"
+    ></div>
+    <div
+      class="absolute top-40 right-20 w-32 h-32 bg-accent-400 rounded-full blur-2xl"
+    ></div>
+    <div
+      class="absolute bottom-20 left-1/3 w-24 h-24 bg-secondary-400 rounded-full blur-xl"
+    ></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center mb-16">
+      <h2
+        class="text-4xl md:text-5xl font-bold text-secondary-900 mb-4 font-serif"
+      >
+        Our Core <span class="text-primary-600">Guiding Principles</span>
+      </h2>
+      <p class="text-xl text-secondary-600 max-w-3xl mx-auto">
+        The fundamental values that guide our work and define our approach to
+        community development and humanitarian assistance.
+      </p>
+    </div>
+
+    <!-- Enhanced Principles Carousel -->
+    <div class="relative">
+      <!-- Carousel Container -->
+      <div class="principles-carousel overflow-hidden">
+        <div
+          class="carousel-track flex transition-transform duration-500 ease-out"
+          id="carouselTrack"
+        >
+          <!-- Principle 1: Humanity -->
+          <div class="carousel-slide flex-shrink-0 w-80 mx-4">
+            <div
+              class="bg-white rounded-2xl shadow-2xl overflow-hidden group hover:shadow-3xl transition-all duration-500 transform hover:-translate-y-4 h-full"
+            >
+              <div class="h-48 relative overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+                  alt="Humanity"
+                  class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"
+                ></div>
+                <div class="absolute bottom-4 left-4">
+                  <div
+                    class="w-12 h-12 bg-red-500 rounded-xl flex items-center justify-center shadow-lg"
+                  >
+                    <i class="fas fa-heart text-white text-xl"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3
+                  class="text-2xl font-bold text-secondary-900 mb-3 font-serif"
+                >
+                  Humanity
+                </h3>
+                <p class="text-secondary-600 leading-relaxed mb-4">
+                  We address human suffering wherever it is found, with
+                  particular attention to the most vulnerable in our
+                  communities, ensuring their protection and assistance.
+                </p>
+                <div
+                  class="flex items-center text-red-500 text-sm font-semibold"
+                >
+                  <span>Our Commitment</span>
+                  <i
+                    class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"
+                  ></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Principle 2: Integrity -->
+          <div class="carousel-slide flex-shrink-0 w-80 mx-4">
+            <div
+              class="bg-white rounded-2xl shadow-2xl overflow-hidden group hover:shadow-3xl transition-all duration-500 transform hover:-translate-y-4 h-full"
+            >
+              <div class="h-48 relative overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+                  alt="Integrity"
+                  class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"
+                ></div>
+                <div class="absolute bottom-4 left-4">
+                  <div
+                    class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center shadow-lg"
+                  >
+                    <i class="fas fa-shield-alt text-white text-xl"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3
+                  class="text-2xl font-bold text-secondary-900 mb-3 font-serif"
+                >
+                  Integrity
+                </h3>
+                <p class="text-secondary-600 leading-relaxed mb-4">
+                  We maintain high ethical standards, transparency, and
+                  accountability in all our operations, ensuring trust with
+                  communities and partners.
+                </p>
+                <div
+                  class="flex items-center text-blue-500 text-sm font-semibold"
+                >
+                  <span>Our Promise</span>
+                  <i
+                    class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"
+                  ></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Principle 3: Neutrality -->
+          <div class="carousel-slide flex-shrink-0 w-80 mx-4">
+            <div
+              class="bg-white rounded-2xl shadow-2xl overflow-hidden group hover:shadow-3xl transition-all duration-500 transform hover:-translate-y-4 h-full"
+            >
+              <div class="h-48 relative overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1559028012-481c04fa702d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+                  alt="Neutrality"
+                  class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"
+                ></div>
+                <div class="absolute bottom-4 left-4">
+                  <div
+                    class="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center shadow-lg"
+                  >
+                    <i class="fas fa-balance-scale text-white text-xl"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3
+                  class="text-2xl font-bold text-secondary-900 mb-3 font-serif"
+                >
+                  Neutrality
+                </h3>
+                <p class="text-secondary-600 leading-relaxed mb-4">
+                  We do not take sides in hostilities or engage in controversies
+                  of political, racial, religious, or ideological nature.
+                </p>
+                <div
+                  class="flex items-center text-green-500 text-sm font-semibold"
+                >
+                  <span>Our Stance</span>
+                  <i
+                    class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"
+                  ></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Principle 4: Human Dignity -->
+          <div class="carousel-slide flex-shrink-0 w-80 mx-4">
+            <div
+              class="bg-white rounded-2xl shadow-2xl overflow-hidden group hover:shadow-3xl transition-all duration-500 transform hover:-translate-y-4 h-full"
+            >
+              <div class="h-48 relative overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"
+                  alt="Human Dignity"
+                  class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"
+                ></div>
+                <div class="absolute bottom-4 left-4">
+                  <div
+                    class="w-12 h-12 bg-purple-500 rounded-xl flex items-center justify-center shadow-lg"
+                  >
+                    <i class="fas fa-user-friends text-white text-xl"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3
+                  class="text-2xl font-bold text-secondary-900 mb-3 font-serif"
+                >
+                  Human Dignity
+                </h3>
+                <p class="text-secondary-600 leading-relaxed mb-4">
+                  We respect and uphold the inherent worth of every individual,
+                  promoting rights-based approaches in all our development
+                  initiatives.
+                </p>
+                <div
+                  class="flex items-center text-purple-500 text-sm font-semibold"
+                >
+                  <span>Our Respect</span>
+                  <i
+                    class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"
+                  ></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carousel Navigation -->
+      <button
+        class="carousel-prev absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-4 bg-white shadow-2xl rounded-full w-12 h-12 flex items-center justify-center text-primary-600 hover:text-primary-700 transition-all duration-300 hover:scale-110 z-20 border border-secondary-200"
+      >
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button
+        class="carousel-next absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-4 bg-white shadow-2xl rounded-full w-12 h-12 flex items-center justify-center text-primary-600 hover:text-primary-700 transition-all duration-300 hover:scale-110 z-20 border border-secondary-200"
+      >
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <!-- Carousel Indicators -->
+    <div class="flex justify-center space-x-3 mt-8">
+      <button
+        class="carousel-indicator w-3 h-3 bg-primary-300 rounded-full transition-all duration-300 active"
+        data-index="0"
+      ></button>
+      <button
+        class="carousel-indicator w-3 h-3 bg-primary-300 rounded-full transition-all duration-300"
+        data-index="1"
+      ></button>
+      <button
+        class="carousel-indicator w-3 h-3 bg-primary-300 rounded-full transition-all duration-300"
+        data-index="2"
+      ></button>
+      <button
+        class="carousel-indicator w-3 h-3 bg-primary-300 rounded-full transition-all duration-300"
+        data-index="3"
+      ></button>
+    </div>
+  </div>
+</section>
+
 <!-- Our Programs Section -->
 <section class="py-16 bg-primary-50">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -296,8 +549,134 @@
   </div>
 </section>
 
-<!-- Latest News & Stories -->
+<!-- Our Donors & Partners Section -->
 <section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2
+        class="text-4xl md:text-5xl font-bold text-secondary-900 mb-4 font-serif"
+      >
+        Our <span class="text-primary-600">Donors & Partners</span>
+      </h2>
+      <p class="text-xl text-secondary-600 max-w-3xl mx-auto">
+        We are grateful for the support and collaboration of these esteemed
+        organizations who share our commitment to empowering Ethiopian
+        communities.
+      </p>
+    </div>
+
+    <div
+      class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 items-center"
+    >
+      <!-- USAID -->
+      <div
+        class="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300 border border-secondary-100 flex items-center justify-center h-32"
+      >
+        <div class="text-center">
+          <div
+            class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-2"
+          >
+            <span class="text-white font-bold text-xs">USAID</span>
+          </div>
+          <div class="text-secondary-700 font-semibold text-sm">USAID</div>
+        </div>
+      </div>
+
+      <!-- German Embassy -->
+      <div
+        class="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300 border border-secondary-100 flex items-center justify-center h-32"
+      >
+        <div class="text-center">
+          <div
+            class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-2"
+          >
+            <span class="text-black font-bold text-xs">GER</span>
+          </div>
+          <div class="text-secondary-700 font-semibold text-sm">
+            German Embassy
+          </div>
+        </div>
+      </div>
+
+      <!-- United Nations -->
+      <div
+        class="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300 border border-secondary-100 flex items-center justify-center h-32"
+      >
+        <div class="text-center">
+          <div
+            class="w-16 h-16 bg-blue-800 rounded-full flex items-center justify-center mx-auto mb-2"
+          >
+            <span class="text-white font-bold text-xs">UN</span>
+          </div>
+          <div class="text-secondary-700 font-semibold text-sm">
+            United Nations
+          </div>
+        </div>
+      </div>
+
+      <!-- Norwegian Embassy -->
+      <div
+        class="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300 border border-secondary-100 flex items-center justify-center h-32"
+      >
+        <div class="text-center">
+          <div
+            class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-2"
+          >
+            <span class="text-white font-bold text-xs">NOR</span>
+          </div>
+          <div class="text-secondary-700 font-semibold text-sm">
+            Norwegian Embassy
+          </div>
+        </div>
+      </div>
+
+      <!-- DFID -->
+      <div
+        class="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300 border border-secondary-100 flex items-center justify-center h-32"
+      >
+        <div class="text-center">
+          <div
+            class="w-16 h-16 bg-green-700 rounded-full flex items-center justify-center mx-auto mb-2"
+          >
+            <span class="text-white font-bold text-xs">DFID</span>
+          </div>
+          <div class="text-secondary-700 font-semibold text-sm">
+            UK Department for International Development
+          </div>
+        </div>
+      </div>
+
+      <!-- European Union -->
+      <div
+        class="bg-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow duration-300 border border-secondary-100 flex items-center justify-center h-32"
+      >
+        <div class="text-center">
+          <div
+            class="w-16 h-16 bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-2"
+          >
+            <span class="text-yellow-300 font-bold text-xs">EU</span>
+          </div>
+          <div class="text-secondary-700 font-semibold text-sm">
+            European Union
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-12">
+      <a
+        href="#"
+        class="inline-flex items-center space-x-2 border-2 border-primary-500 text-primary-600 px-8 py-4 rounded-lg font-semibold hover:bg-primary-500 hover:text-white transition-all duration-200"
+      >
+        <span>Become a Partner</span>
+        <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Latest News & Stories -->
+<section class="py-16 bg-secondary-50">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-12">
       <h2
@@ -520,6 +899,90 @@
         resetInterval();
       }
     }
+
+    // Enhanced Principles Carousel
+    const carouselTrack = document.getElementById("carouselTrack");
+    const carouselSlides = document.querySelectorAll(".carousel-slide");
+    const carouselPrev = document.querySelector(".carousel-prev");
+    const carouselNext = document.querySelector(".carousel-next");
+    const carouselIndicators = document.querySelectorAll(".carousel-indicator");
+
+    let currentCarouselIndex = 0;
+    const carouselSlideWidth = 320; // w-80 = 320px
+    const carouselGap = 16; // mx-4 = 16px
+    const carouselTotalWidth = carouselSlideWidth + carouselGap * 2;
+
+    function getVisibleCarouselSlides() {
+      const containerWidth = carouselTrack.parentElement.offsetWidth;
+      return Math.floor(containerWidth / carouselTotalWidth);
+    }
+
+    function updateCarousel() {
+      const visibleSlides = getVisibleCarouselSlides();
+      const maxIndex = Math.max(0, carouselSlides.length - visibleSlides);
+      const translateX = -currentCarouselIndex * carouselTotalWidth;
+
+      carouselTrack.style.transform = `translateX(${translateX}px)`;
+
+      // Update indicators
+      carouselIndicators.forEach((indicator, index) => {
+        const isActive = index === currentCarouselIndex;
+        indicator.classList.toggle("active", isActive);
+        indicator.classList.toggle("w-3", !isActive);
+        indicator.classList.toggle("w-8", isActive);
+        indicator.classList.toggle("bg-primary-300", !isActive);
+        indicator.classList.toggle("bg-primary-600", isActive);
+      });
+    }
+
+    function nextCarouselSlide() {
+      const visibleSlides = getVisibleCarouselSlides();
+      const maxIndex = Math.max(0, carouselSlides.length - visibleSlides);
+      currentCarouselIndex =
+        currentCarouselIndex >= maxIndex ? 0 : currentCarouselIndex + 1;
+      updateCarousel();
+    }
+
+    function prevCarouselSlide() {
+      const visibleSlides = getVisibleCarouselSlides();
+      const maxIndex = Math.max(0, carouselSlides.length - visibleSlides);
+      currentCarouselIndex =
+        currentCarouselIndex <= 0 ? maxIndex : currentCarouselIndex - 1;
+      updateCarousel();
+    }
+
+    // Event listeners for carousel
+    if (carouselNext) carouselNext.addEventListener("click", nextCarouselSlide);
+    if (carouselPrev) carouselPrev.addEventListener("click", prevCarouselSlide);
+
+    // Indicator clicks
+    carouselIndicators.forEach((indicator, index) => {
+      indicator.addEventListener("click", () => {
+        currentCarouselIndex = index;
+        updateCarousel();
+      });
+    });
+
+    // Auto-advance carousel every 5 seconds
+    let carouselInterval = setInterval(nextCarouselSlide, 5000);
+
+    // Pause carousel on hover
+    const principlesCarousel = document.querySelector(".principles-carousel");
+    if (principlesCarousel) {
+      principlesCarousel.addEventListener("mouseenter", () => {
+        clearInterval(carouselInterval);
+      });
+
+      principlesCarousel.addEventListener("mouseleave", () => {
+        carouselInterval = setInterval(nextCarouselSlide, 5000);
+      });
+    }
+
+    // Handle window resize
+    window.addEventListener("resize", updateCarousel);
+
+    // Initialize carousel
+    updateCarousel();
   });
 </script>
 {% endblock %}
